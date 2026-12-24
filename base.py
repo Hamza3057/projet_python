@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-print(
+MENU = (
     "a = fonction x²\n"
     "b = fonction x³\n"
     "c = fonction sin(x)\n"
@@ -10,9 +10,18 @@ print(
     "f = fonction ln(x)\n"
     "g = fonction 1/x\n"
     "h = fonction tan(x)\n"
-    "i = fonction racine²(x)\n"
+    "i = fonction racine²"
 )
-choice = input(": ").strip().lower()
+VALID_CHOICES = ("a", "b", "c", "d", "e", "f", "g", "h", "i")
+
+
+def demander_choix() -> str:
+    while True:
+        print(MENU)
+        choice = input(": ").strip().lower()
+        if choice in VALID_CHOICES:
+            return choice
+        print("Entrée invalide. Choisissez uniquement une lettre entre a et i.\n")
 
 
 def tracer(x, y, titre):
@@ -23,6 +32,8 @@ def tracer(x, y, titre):
     plt.grid()
     plt.show()
 
+
+choice = demander_choix()
 
 if choice == "a":
     x = np.linspace(-10, 10, 100)
